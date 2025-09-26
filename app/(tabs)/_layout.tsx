@@ -1,35 +1,33 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import React, { useEffect, useState } from 'react';
+import {
+  Icon,
+  Badge,
+  NativeTabs,
+} from "expo-router/unstable-native-tabs";
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    const interval = setTimeout(() => {
+      setCount(count + 1);
+    }, 2000);
+
+    return () => clearInterval(interval);
+  }, [count]);
 
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
+    <NativeTabs>
+      <NativeTabs.Trigger name="index">
+        <Icon sf="house.fill"  />,
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="explore" >
+        <Icon sf="paperplane.fill" />
+        <Badge>{count.toString()}</Badge>
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="exploreAgain" role="search">
+        <Icon sf="paperplane.fill" />
+      </NativeTabs.Trigger>
+    </NativeTabs>
   );
 }
